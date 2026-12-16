@@ -1,0 +1,8 @@
+.env
+*.env
+afd.env
+private/
+downloads/
+*.zip
+*.log
+.DS_Store

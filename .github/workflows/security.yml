@@ -1,0 +1,69 @@
+name: Security scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"   # هر دوشنبه
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # برای سازمان‌ها (Organization) لایسنس gitleaks لازم است: GITLEAKS_LICENSE
+
+  sast:
+    name: "SAST (Semgrep - PHP, JS, secrets)"
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: >
+          semgrep scan --error --metrics=off
+          --config p/php --config p/javascript --config p/secrets --config p/owasp-top-ten
+          public
+
+  php-lint:
+    name: PHP syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: curl, json
+      - run: find public/api -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  repo-hygiene:
+    name: Forbidden files check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Block env/zip/key files
+        run: |
+          bad=$(git ls-files | grep -Ei '(^|/)(afd\.env|\.env|.*\.(pem|key|p12|sqlite|zip))$' || true)
+          if [ -n "$bad" ]; then echo "Forbidden files committed:"; echo "$bad"; exit 1; fi

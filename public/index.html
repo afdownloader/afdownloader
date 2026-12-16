@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; form-action https://sep.shaparak.ir; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AFD | فروشگاه فایل‌های دانلودی ایاف دانلودر</title>
+<meta name="claude:search" content="فروشگاه فایل‌های دانلودی AFD از شرکت afdownloader با طراحی شیشه‌ای سه‌بعدی، فارسی و راست‌چین. جستجو، فیلتر دسته‌بندی، سبد خرید و تم تیره و روشن. مشابه فروشگاه نرم‌افزار و قالب دیجیتال.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top glass">
+  <div class="logo"><i>AFD</i><span>ایاف دانلودر</span></div>
+  <nav>
+    <button class="btn" id="theme" type="button" aria-label="تغییر تم تیره و روشن">◐</button>
+    <button class="btn pri" id="cartBtn" type="button" aria-controls="drawer" aria-expanded="false">سبد خرید<span class="badge" id="cnt">0</span></button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>فایل‌های دانلودی <b>معتبر و امن</b> از برند AFD</h1>
+      <p>نرم‌افزار، قالب، افزونه و آموزش‌های ساخته‌شده توسط تیم afdownloader؛ با تحویل فوری و لینک دانلود اختصاصی.</p>
+      <button class="btn pri" id="go" type="button">مشاهده محصولات</button>
+    </div>
+    <div class="orb" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c glass">AFD</span></div>
+  </section>
+
+  <section id="shop" aria-label="محصولات">
+    <div class="bar glass" role="search">
+      <input id="q" type="search" maxlength="40" autocomplete="off" spellcheck="false" placeholder="جستجوی محصول..." aria-label="جستجو">
+      <span id="chips" role="group" aria-label="دسته‌بندی"></span>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+
+  <section class="feat">
+    <div class="glass"><h4>🔒 پرداخت امن</h4><p>پرداخت فقط از طریق درگاه رسمی بانکی انجام می‌شود.</p></div>
+    <div class="glass"><h4>⚡ تحویل فوری</h4><p>پس از پرداخت، لینک دانلود اختصاصی صادر می‌شود.</p></div>
+    <div class="glass"><h4>🛡️ فایل‌های اسکن‌شده</h4><p>همه فایل‌ها قبل از انتشار بررسی امنیتی می‌شوند.</p></div>
+    <div class="glass"><h4>💬 پشتیبانی</h4><p>پاسخگویی تیم afdownloader در تمام روزهای هفته.</p></div>
+  </section>
+</main>
+<footer>ساخته شده توسط تیم afdownloader، بدست Arman Farsi · © AFD</footer>
+
+<aside class="drawer glass" id="drawer" aria-label="سبد خرید" aria-hidden="true" inert>
+  <div class="row"><strong>سبد خرید شما</strong><button class="btn" id="close" type="button" aria-label="بستن">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="row"><span>جمع کل</span><strong id="total">۰ تومان</strong></div>
+  <input id="email" type="email" maxlength="120" autocomplete="email" placeholder="ایمیل برای دریافت رسید و لینک دانلود" aria-label="ایمیل">
+  <button class="btn pri" id="pay" type="button">تکمیل خرید</button>
+</aside>
+<div class="toast glass" id="toast" role="status"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
